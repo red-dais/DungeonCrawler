@@ -1,37 +1,41 @@
 using UnityEngine;
 
+[RequireComponent(typeof(CharacterController))]
+[RequireComponent(typeof(Animator))]
 public class PlayerMovement : MonoBehaviour
 {
     public float moveSpeed = 5f;
     public float rotationSpeed = 720f;
+
     private CharacterController controller;
-    private Vector3 moveDirection;
+    private Animator animator;
 
     void Start()
     {
         controller = GetComponent<CharacterController>();
-        if (controller == null)
-        {
-            controller = gameObject.AddComponent<CharacterController>();
-        }
+        animator = GetComponent<Animator>();
     }
 
     void Update()
     {
-        float h = Input.GetAxis("Horizontal"); // A/D or Left/Right
-        float v = Input.GetAxis("Vertical");   // W/S or Up/Down
-
+        // Get input
+        float h = Input.GetAxis("Horizontal");
+        float v = Input.GetAxis("Vertical");
         Vector3 inputDirection = new Vector3(h, 0, v).normalized;
 
-        if (inputDirection.magnitude > 0.1f)
+        // Set animation immediately based on input
+        bool isWalking = inputDirection.magnitude > 0.1f;
+        animator.SetBool("isWalking", isWalking);
+
+        if (isWalking)
         {
-            // Rotate
+            // Rotate towards input direction
             float targetAngle = Mathf.Atan2(inputDirection.x, inputDirection.z) * Mathf.Rad2Deg;
             transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.Euler(0, targetAngle, 0), rotationSpeed * Time.deltaTime);
 
-            // Move
-            moveDirection = transform.forward * moveSpeed;
-            controller.SimpleMove(moveDirection);
+            // Move forward
+            Vector3 move = transform.forward * moveSpeed;
+            controller.SimpleMove(move);
         }
     }
 }

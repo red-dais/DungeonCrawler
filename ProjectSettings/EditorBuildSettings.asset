@@ -4,5 +4,11 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Assets/Scenes/DungeoLevel1.unity
+    guid: f641669184ed2664dbede9c0db1df23e
+  - enabled: 1
+    path: Assets/Assets/Scenes/BattleScreen1.unity
+    guid: 5595c5e886636d14e9f3b5d892004287
   m_configObjects: {}
